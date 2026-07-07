@@ -1,6 +1,19 @@
-/* ==========================
-   General Styles
-========================== */
+:root {
+    --primary: #1a237e;
+    --primary-light: #283593;
+    --primary-dark: #0d1b5e;
+    --accent: #00bcd4;
+    --accent-light: #4dd0e1;
+    --bg: #f0f4f8;
+    --bg-card: #ffffff;
+    --text: #2d3436;
+    --text-light: #636e72;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 0.3s ease;
+}
 
 * {
     margin: 0;
@@ -10,134 +23,244 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: #f4f7fb;
-    color: #333;
-    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .container {
     width: 90%;
     max-width: 1100px;
-    margin: auto;
+    margin: 0 auto;
 }
 
 img {
     max-width: 100%;
+    height: auto;
     display: block;
 }
 
-/* ==========================
-   Header
-========================== */
+a {
+    text-decoration: none;
+    transition: var(--transition);
+}
 
+ul {
+    list-style: none;
+}
+
+/* ============================
+   Header / Navigation
+============================ */
 header {
-    background: #0d47a1;
-    color: white;
-    padding: 15px 0;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
 .nav-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-}
-
-.logo {
-    font-size: 26px;
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
     gap: 20px;
 }
 
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--accent-light);
+}
+
+nav ul {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
 nav ul li a {
-    text-decoration: none;
-    color: white;
+    color: rgba(255, 255, 255, 0.85);
     font-weight: 500;
-    padding: 8px 12px;
-    border-radius: 5px;
-    transition: 0.3s;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: var(--transition);
 }
 
 nav ul li a:hover {
-    background: white;
-    color: #0d47a1;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
 }
 
-.active {
-    background: #1565c0;
+nav ul li a.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
 }
 
-/* ==========================
+/* ============================
    Hero Section
-========================== */
-
+============================ */
 .hero {
-    padding: 60px 0;
+    padding: 70px 0 60px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--primary-dark) 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(0, 188, 212, 0.08) 0%, transparent 50%);
+    pointer-events: none;
 }
 
 .hero-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 40px;
-    flex-wrap: wrap;
+    gap: 50px;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-text {
-    flex: 1;
+    flex: 1.2;
 }
 
 .hero-text h1 {
-    font-size: 40px;
-    color: #0d47a1;
-    margin-bottom: 15px;
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
 }
 
-.hero-text h3 {
-    margin-bottom: 15px;
-    color: #555;
+.hero-text .subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--accent-light);
+    margin-bottom: 20px;
 }
 
 .hero-text p {
-    text-align: justify;
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0.9;
+    max-width: 600px;
 }
 
 .hero-image {
-    flex: 1;
+    flex: 0.8;
     display: flex;
     justify-content: center;
 }
 
 .hero-image img {
-    width: 280px;
-    height: 280px;
+    width: 260px;
+    height: 260px;
     object-fit: cover;
     border-radius: 50%;
-    border: 5px solid #0d47a1;
+    border: 4px solid var(--accent);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    transition: var(--transition);
 }
 
-/* ==========================
-   Sections
-========================== */
-
-section {
-    padding: 50px 0;
+.hero-image img:hover {
+    transform: scale(1.03);
+    border-color: var(--accent-light);
 }
 
-section h2 {
+/* ============================
+   Page Banner (subpages)
+============================ */
+.page-banner {
+    padding: 50px 0 40px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--primary-dark) 100%);
+    color: #fff;
     text-align: center;
-    color: #0d47a1;
-    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
 }
 
-/* ==========================
-   Cards
-========================== */
+.page-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 70% 30%, rgba(0, 188, 212, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
 
+.page-banner h1 {
+    font-size: 36px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+.page-banner p {
+    font-size: 16px;
+    opacity: 0.85;
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================
+   Sections
+============================ */
+section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 15px;
+    margin-bottom: 40px;
+    margin-top: -5px;
+}
+
+/* ============================
+   Cards
+============================ */
 .card-container {
     display: flex;
     justify-content: center;
@@ -146,133 +269,357 @@ section h2 {
 }
 
 .card {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    background: var(--bg-card);
+    padding: 28px 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     flex: 1;
     min-width: 280px;
-    transition: 0.3s;
+    max-width: 350px;
+    transition: var(--transition);
+    border-top: 4px solid var(--accent);
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
 }
 
 .card img {
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     margin-bottom: 15px;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
 }
 
 .card h3 {
-    color: #0d47a1;
+    color: var(--primary);
+    font-size: 20px;
     margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card p {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .card ul {
-    margin-left: 20px;
+    margin-top: 10px;
+    padding-left: 0;
 }
 
-.card li {
+.card ul li {
+    position: relative;
+    padding-left: 22px;
     margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-light);
 }
 
-/* ==========================
-   Travel Page
-========================== */
+.card ul li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
 
-.travel-page h1 {
+/* ============================
+   Buttons
+============================ */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
     text-align: center;
-    color: #0d47a1;
-    margin-bottom: 30px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 35, 126, 0.35);
+}
+
+/* ============================
+   About Page
+============================ */
+.about-page {
+    padding-top: 10px;
+}
+
+.about-page .card {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    border-top-color: var(--primary);
+}
+
+.about-page .card h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.about-page .card p {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.about-page .card p strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.about-page .card .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.about-page .card .info-item {
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent);
+}
+
+.about-page .card .info-item .label {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.about-page .card .info-item .value {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* ============================
+   Hobbies Page
+============================ */
+.hobbies-page {
+    padding-top: 10px;
+}
+
+.hobby-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 800px;
+    margin: 0 auto 25px;
+    transition: var(--transition);
+}
+
+.hobby-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.hobby-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.hobby-icon.garden {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.hobby-icon.perfume {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.hobby-content {
+    flex: 1;
+}
+
+.hobby-content h2 {
+    color: var(--primary);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.hobby-content p {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.hobby-content ul {
+    margin-top: 8px;
+}
+
+.hobby-content ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.hobby-content ul li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ============================
+   Travel Pages
+============================ */
+.travel-page {
+    padding-top: 10px;
 }
 
 .travel-image {
     width: 100%;
-    max-height: 450px;
+    max-height: 420px;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: var(--radius);
     margin-bottom: 30px;
+    box-shadow: var(--shadow);
 }
 
-/* ==========================
-   Buttons
-========================== */
-
-.btn {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 10px 20px;
-    background: #0d47a1;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: 0.3s;
+.travel-page .card {
+    border-top-color: #ff7043;
+    max-width: 800px;
+    margin: 0 auto 25px;
 }
 
-.btn:hover {
-    background: #1565c0;
+.travel-page .card h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 22px;
 }
 
-/* ==========================
+.travel-page .card p {
+    margin-bottom: 12px;
+    color: var(--text-light);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ============================
    Footer
-========================== */
-
+============================ */
 footer {
-    background: #0d47a1;
-    color: white;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: rgba(255, 255, 255, 0.9);
     text-align: center;
-    padding: 30px 0;
-    margin-top: 40px;
+    padding: 40px 0 25px;
+    margin-top: auto;
 }
 
-footer h3 {
-    margin-bottom: 10px;
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+    text-align: left;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-col h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #fff;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.footer-col h3::after {
+    content: '';
+    display: block;
+    width: 35px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-top: 6px;
+}
+
+.footer-col p {
+    font-size: 14px;
+    margin-bottom: 6px;
+    opacity: 0.85;
 }
 
 .social-links {
-    margin: 15px 0;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .social-links a {
-    color: white;
-    text-decoration: none;
-    margin: 0 12px;
-    transition: 0.3s;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    transition: var(--transition);
 }
 
 .social-links a:hover {
-    text-decoration: underline;
+    background: var(--accent);
+    color: var(--primary-dark);
+    border-color: var(--accent);
+    transform: translateY(-2px);
 }
 
 .copyright {
-    margin-top: 15px;
-    font-size: 14px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    opacity: 0.7;
 }
 
-/* ==========================
+/* ============================
    Responsive Design
-========================== */
+============================ */
 
-@media (max-width: 768px) {
-
-    .nav-container {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav ul {
-        flex-direction: column;
-        align-items: center;
-    }
-
+@media (max-width: 900px) {
     .hero-content {
         flex-direction: column;
         text-align: center;
     }
 
     .hero-text p {
-        text-align: center;
+        max-width: 100%;
+    }
+
+    .hero-text .subtitle {
+        font-size: 16px;
     }
 
     .hero-image img {
@@ -280,8 +627,124 @@ footer h3 {
         height: 220px;
     }
 
-    .card-container {
+    .footer-content {
         flex-direction: column;
+        text-align: center;
+        align-items: center;
     }
 
+    .footer-col h3::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    nav ul li a {
+        display: block;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 50px 0 40px;
+    }
+
+    .hero-text h1 {
+        font-size: 28px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .hero-image img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .page-banner {
+        padding: 35px 0 30px;
+    }
+
+    .page-banner h1 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .card {
+        min-width: 100%;
+        max-width: 100%;
+    }
+
+    .about-page .card .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hobby-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hobby-content ul li {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 24px;
+    }
+
+    .hero-text .subtitle {
+        font-size: 14px;
+    }
+
+    .hero-image img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .btn {
+        padding: 10px 22px;
+        font-size: 13px;
+    }
+
+    .page-banner h1 {
+        font-size: 24px;
+    }
+
+    .page-banner p {
+        font-size: 14px;
+    }
+
+    .travel-image {
+        max-height: 250px;
+    }
 }
